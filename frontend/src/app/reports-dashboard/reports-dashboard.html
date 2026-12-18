@@ -1,0 +1,79 @@
+<div class="page">
+  <header>
+    <h1>Report Jobs</h1>
+    <p class="subtitle">
+      Background report generation with Hangfire. See it processing live in the
+      <a href="http://localhost:5611/hangfire" target="_blank" rel="noopener">Hangfire dashboard</a> too.
+    </p>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="error-banner">{{ errorMessage() }}</div>
+  }
+
+  <section class="create-form">
+    <h2>Request a new report</h2>
+    <form (ngSubmit)="createReport()">
+      <label>
+        Report type
+        <select name="reportType" [(ngModel)]="reportType">
+          <option value="DailySummary">Daily summary</option>
+          <option value="WeeklySummary">Weekly summary</option>
+        </select>
+      </label>
+
+      <label>
+        Simulate failures before success
+        <input
+          type="number"
+          name="simulateFailuresBeforeSuccess"
+          min="0"
+          max="3"
+          [(ngModel)]="simulateFailuresBeforeSuccess"
+        />
+      </label>
+      <p class="hint">0 = runs normally. 1-2 = fails that many times, then recovers (watch it retry below). 3 = exhausts all attempts and permanently fails.</p>
+
+      <button type="submit" [disabled]="creating()">
+        {{ creating() ? 'Submitting…' : 'Generate report' }}
+      </button>
+    </form>
+  </section>
+
+  <section class="history">
+    <h2>Report history</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Attempts</th>
+          <th>Requested</th>
+          <th>Result / Error</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (report of reports(); track report.id) {
+          <tr>
+            <td>{{ report.id }}</td>
+            <td>
+              {{ report.reportType === 'DailySummary' ? 'Daily' : 'Weekly' }}
+              @if (report.triggeredByRecurringJob) {
+                <span class="badge-recurring" title="Triggered automatically by the daily recurring job">auto</span>
+              }
+            </td>
+            <td><span class="status-badge" [class]="statusClass(report.status)">{{ report.status }}</span></td>
+            <td>{{ report.attemptCount }}</td>
+            <td>{{ report.requestedAtUtc | date: 'short' }}</td>
+            <td class="result-cell">{{ report.resultSummary || report.errorMessage || '—' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">No reports yet - request one above.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

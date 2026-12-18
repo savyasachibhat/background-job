@@ -1,0 +1,139 @@
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #1a1a1a;
+}
+
+header h1 {
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #555;
+  margin-top: 0;
+}
+
+.error-banner {
+  background: #fde8e8;
+  border: 1px solid #f3a3a3;
+  color: #8a1f1f;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+.create-form form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  background: #f7f7f8;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.create-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.create-form select,
+.create-form input {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.hint {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+button {
+  padding: 0.5rem 1.2rem;
+  background: #2b5fd9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #9aaee0;
+  cursor: not-allowed;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid #e3e3e3;
+  font-size: 0.9rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-pending {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.status-processing {
+  background: #fff3bf;
+  color: #8a6d00;
+}
+
+.status-completed {
+  background: #d3f9d8;
+  color: #2b8a3e;
+}
+
+.status-failed {
+  background: #ffe3e3;
+  color: #c92a2a;
+}
+
+.badge-recurring {
+  font-size: 0.7rem;
+  color: #868e96;
+  border: 1px solid #ced4da;
+  border-radius: 999px;
+  padding: 0 0.4rem;
+  margin-left: 0.3rem;
+}
+
+.result-cell {
+  max-width: 320px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.empty {
+  text-align: center;
+  color: #888;
+  padding: 1.5rem;
+}
