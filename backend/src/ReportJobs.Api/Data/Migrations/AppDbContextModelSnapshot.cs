@@ -22,6 +22,45 @@ namespace ReportJobs.Api.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ReportJobs.Api.Models.Entities.DailySalesSummary", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ComputedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("RevenueRankThatDay")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("RunningTotalForProduct")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateOnly>("SaleDate")
+                        .HasColumnType("date");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("TransactionCount")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SaleDate", "ProductName")
+                        .IsUnique();
+
+                    b.ToTable("DailySalesSummaries");
+                });
+
             modelBuilder.Entity("ReportJobs.Api.Models.Entities.ReportRequest", b =>
                 {
                     b.Property<int>("Id")
@@ -94,6 +133,10 @@ namespace ReportJobs.Api.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SoldAtUtc");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("SoldAtUtc"), new[] { "ProductName", "Amount" });
 
                     b.ToTable("Sales");
                 });

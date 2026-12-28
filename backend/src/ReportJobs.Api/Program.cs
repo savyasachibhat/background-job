@@ -1,6 +1,8 @@
 using Hangfire;
 using ReportJobs.Api.Data;
+using ReportJobs.Api.Etl;
 using ReportJobs.Api.Jobs;
+using ReportJobs.Api.Reporting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 
@@ -47,6 +49,8 @@ else
 }
 
 builder.Services.AddScoped<ReportProcessor>();
+builder.Services.AddScoped<SalesEtlService>();
+builder.Services.AddScoped<SalesQueryService>();
 
 builder.Services.AddHangfire(config =>
 {
@@ -121,6 +125,7 @@ if (!isTesting)
         await DbSeeder.SeedAsync(db);
 
         RecurringJob.AddOrUpdate<ReportProcessor>("daily-sales-summary", p => p.RunDailySummaryAsync(), Cron.Daily);
+        RecurringJob.AddOrUpdate<SalesEtlService>("etl-daily-sales-rollup", s => s.RunAsync(CancellationToken.None), Cron.Daily);
     }
     catch (Exception ex)
     {

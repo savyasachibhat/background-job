@@ -18,3 +18,14 @@ public record ReportResponse(
     string? ResultSummary,
     string? ErrorMessage,
     bool TriggeredByRecurringJob);
+
+public record DailySalesSummaryResponse(
+    DateOnly SaleDate,
+    string ProductName,
+    decimal TotalAmount,
+    int TransactionCount,
+    int RevenueRankThatDay,
+    decimal RunningTotalForProduct,
+    DateTime ComputedAtUtc);
+
+public record TopProductResponse(DateOnly SaleDate, string ProductName, decimal TotalAmount, long RankThatDay);
